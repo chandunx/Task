@@ -4,7 +4,7 @@ const { hashPassword } = require("../utils/bcryptUtils");
 async function createUser(userData) {
   const existingUser = await UserModel.findOne({ email: userData.email });
   if (existingUser) {
-    throw new Error("Email already registered");
+    throw new Error("User already registered");
   }
 
   // Hash password saving

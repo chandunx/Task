@@ -13,16 +13,21 @@ const dbURL = `mongodb+srv://${DB_USER}:${DB_PASSWORD}@cluster0.daghxwa.mongodb.
 mongoose.connect(dbURL).then(function(){
     console.log("Connection Success");
 }).catch(err => console.log(err));
-//middleware
+
 app.use("/api/user", userRoutes);
-function errorHandler(err, req, res, next) {
+//middleware
+function errorHandler(req, res, next) {
   console.error(err);
-  res.status(500).json({ status: "failure", message: "Internal Server Error" });
+  res.status(500).json({ 
+    status: "failure", 
+    message: "Internal Server Error" });
 }
 
 
 app.use((req, res) => {
-  res.status(404).json({ status: "failure", message: "404 Page Not Found" });
+  res.status(404).json({ 
+    status: "failure", 
+    message: "404 Page Not Found" });
 });
 
 
